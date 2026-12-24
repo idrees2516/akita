@@ -7,7 +7,10 @@
 mod accum;
 mod compact_fold;
 mod proof_stream;
+mod runner;
 mod single;
+#[cfg(feature = "streaming")]
+pub mod stream;
 mod traits;
 mod types;
 
@@ -21,7 +24,17 @@ pub use proof_stream::{
     SumcheckProverChannel, SumcheckRole, SumcheckRoundResult, SumcheckShape,
     SumcheckVerifierChannel,
 };
+pub use runner::{
+    replay_sumcheck_rounds, run_sumcheck, EqFactoredLane, NoObserver, PointOrder, RoundMessage,
+    StandardLane, SumcheckKind, SumcheckObserver, SumcheckOutcome, SumcheckSpec,
+    UnifiedSumcheckKernel,
+};
 pub use single::advance_eq_factored_claim;
+#[cfg(feature = "streaming")]
+pub use stream::{
+    plan_streaming, CheckpointSource, EmissionSource, RamCap, RowEmitter, RowSource, StreamingPlan,
+    StreamingProductKernel, TableSource,
+};
 pub use traits::{
     EqFactoredSumcheckInstanceProver, EqFactoredSumcheckKernel, InfallibleEqFactoredSumcheck,
     InfallibleSumcheck, SumcheckInstanceProver, SumcheckInstanceVerifier, SumcheckKernel,

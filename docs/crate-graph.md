@@ -19,7 +19,7 @@ orchestration lives in `akita-pcs`.
 | `akita-algebra` | Modules, NTTs, cyclotomic rings, polynomials |
 | `akita-transcript` | Fiat-Shamir transcript and descriptor preamble |
 | `akita-challenges` | Ordinary and binary challenge sampling with exact family counts |
-| `akita-sumcheck` | Sumcheck proofs, drivers, folding, batching |
+| `akita-sumcheck` | Sumcheck proofs, drivers, the unified round runner, folding, batching, and the opt-in streaming pass |
 | `akita-params` | Parameter geometry, sizing, SIS tables, schedules, compression plans, witness layout, dispatch, and grinding plans |
 | `akita-types` | Proof, setup, and claim wire values, shared protocol math, and native transcript replay |
 | `akita-sis-estimator` | Offline scalar SIS attack-cost estimation and artifact certification |

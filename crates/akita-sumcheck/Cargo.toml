@@ -24,6 +24,11 @@ akita-transcript = { version = "0.1.0", path = "../akita-transcript", default-fe
   "prover",
 ] }
 
+[[bench]]
+name = "streaming"
+harness = false
+required-features = ["streaming"]
+
 [features]
 default = ["transcript-keccak"]
 transcript-blake2b = ["akita-transcript/transcript-blake2b"]
@@ -33,6 +38,8 @@ parallel = [
   "akita-algebra/parallel",
   "jolt-field/parallel",
 ]
+# Opt-in RAM-capped streaming sumcheck pass (see `src/stream.rs`).
+streaming = []
 
 [lints]
 workspace = true
